@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <script src="rock-paper-scissor.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .game-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .choices-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+
+        .game-btn {
+            background: white;
+            border: none;
+            font-size: 3rem;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .game-btn:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .game-btn:active {
+            transform: scale(0.95);
+        }
+
+        .results-display {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            min-height: 80px;
+        }
+
+        .outcome {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+
+        .score-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .reset-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            text-transform: uppercase;
+            transition: background 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #ff6b81;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Rock Paper Scissors</h1>
+        
+        <div class="choices-container">
+            <button class="game-btn" onclick="playGame('rock')">🪨</button>
+            <button class="game-btn" onclick="playGame('paper')">📄</button>
+            <button class="game-btn" onclick="playGame('scissors')">✂️</button>
+        </div>
+
+        <div class="results-display">
+            <div id="moves-text">Pick your move to start the game!</div>
+            <div id="outcome-text" class="outcome"></div>
+        </div>
+
+        <div class="scoreboard">
+            <div class="score-box">Wins <span id="wins">0</span></div>
+            <div class="score-box">Losses <span id="losses">0</span></div>
+            <div class="score-box">Ties <span id="ties">0</span></div>
+        </div>
+
+        <button class="reset-btn" onclick="resetScore()">Reset Score</button>
+    </div>
+
+
+</body>
+</html>
